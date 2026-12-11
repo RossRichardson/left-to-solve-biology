@@ -17,4 +17,6 @@ The optional unary rule also eliminates a unary coordinate with mixed outgoing s
 
 The `--normalize-unary` option independently complements unary coordinates to make their update literals positive. The normalized Python search matches the native node and tail counts through dimension seven. [Normalization proof and native replay](../andnet-native/README.md)
 
+The case-split solver's optional `--disjoint-positive-descendants` filter follows from the same face argument. If a negative edge $u\to v$ connects vertices with a common positive descendant $i$, clamp $x_i=0$ and take a fixed point of the restriction. Then $f_i(x)=1$, and each proper positive ancestor of $i$ is one and has a true update. If $u\ne i$, the negative literal in the true update at $v$ contradicts $x_u=1$. If $u=i$, the negative edge and the positive path back to $i$ are active together and form a negative local cycle. The filter is available for experiments. [Exact case-split LRAT replay](CERTIFICATE.md)
+
 At dimension six, eagerly adding all cycle constraints gives UNSAT. At dimension seven, both encodings give UNSAT. The dimension-seven incremental replay above added 6,025 cycle constraints and took 18.36 seconds on the development host. These SAT runs have no independent proof trace attached.
