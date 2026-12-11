@@ -1,6 +1,6 @@
 # Exactly three steady states in a mixed-sign subfamily
 
-For every integer $m\ge 2$ and $q\ge d\ge 1$, the maximum over positive rates of
+For every integer $m\ge 2$ and $q,d\ge 1$, the maximum over positive rates of
 the number of positive steady states of Feliu–Helmer network (30) with
 $a=(m,q)$ and $b=(m+d,0)$ is three. The interval `["3","3"]` refers to this
 subfamily. The argument also applies after exchanging species or swapping
@@ -24,8 +24,8 @@ $\kappa_2=q(1-K)$, $\ell_1=A$, and $\ell_2=B$.
 
 ## Upper bound
 
-Let $D=m+q$ and $r=m+d\le D$. Make the bijective substitution
-$t=z/(1+z)$, $z>0$. Clearing the positive denominator gives
+Let $D=m+q$ and $r=m+d$. Make the bijective substitution
+$t=z/(1+z)$, $z>0$. When $r\le D$, clearing the denominator gives
 ```
 (1+z)^D P(z/(1+z))
     = (K+(K-1)z)(1+z)^(D-1) + A z^m - B z^r (1+z)^(D-r).
@@ -41,6 +41,19 @@ because $j/D$ increases and $\binom jr$ is nondecreasing. Its nonzero signs
 therefore change at most once. Changing a single coefficient can add at most
 two sign changes, even when zero coefficients are dropped. Descartes' rule
 bounds the positive roots, counted with multiplicity, by three.
+
+When $r>D$, first omit the term with coefficient $-B$ and clear the degree
+$D$ denominator. The remaining polynomial has the same baseline argument
+with $B=0$, so it has at most three coefficient sign changes. Multiplying
+it by $(1+z)^{r-D}$ cannot increase sign variation. To see this for one
+factor, every nonzero coefficient after multiplication has the sign of
+at least one of its two adjacent input coefficients. Choose such an input
+index for every nonzero output coefficient in increasing order. The chosen
+indices are nondecreasing, so their signs cannot have more changes than the
+original sequence. The leading coefficient after multiplication is still
+$K-1<0$. Restoring the omitted term subtracts $B$ from that leading
+coefficient and leaves its sign unchanged. Descartes therefore applies for
+$r>D$ as well.
 
 ## Attainment
 
@@ -60,6 +73,6 @@ root solver and incurs no rounding error.
 
 [Feliu and Helmer, Section 4](https://arxiv.org/pdf/1807.02991) give selected
 small mixed-sign exponent pairs by CAD, including $(m,q,d)=(2,1,1)$ and
-$(3,1,1)$. Their Proposition 4.6 gives $q+2$ on its positive-flux interval
+$(3,1,1)$. Their Proposition 4.6 gives $\max(q,d)+2$ on its positive-flux interval
 for this family. The bound here covers the entire positive steady-state
-domain and arbitrary $q\ge d$, including $q\ge2$.
+domain and arbitrary positive $q,d$.

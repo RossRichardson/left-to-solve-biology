@@ -18,6 +18,23 @@ def variations(values):
 def check_coefficients(m, q, d, a, b, k):
     degree = m + q
     reverse_degree = m + d
+    if reverse_degree > degree:
+        coefficients = [
+            k * choose(degree - 1, j) + (k - 1) * choose(degree - 1, j - 1)
+            + (a if j == m else 0)
+            for j in range(degree + 1)
+        ]
+        assert variations(coefficients) <= 3
+        for _ in range(reverse_degree - degree):
+            expanded = [left + right for left, right in
+                        zip([0] + coefficients, coefficients + [0])]
+            assert variations(expanded) <= variations(coefficients)
+            coefficients = expanded
+        assert coefficients[-1] == k - 1 < 0
+        coefficients[-1] -= b
+        assert variations(coefficients) <= 3
+        return
+
     baseline = []
     actual = []
     for j in range(degree + 1):
@@ -53,8 +70,8 @@ def check_attainment(m, q, d):
 
 def main():
     cases = [(m, q, d) for m in range(2, 11)
-             for q in range(1, 11) for d in range(1, q + 1)]
-    cases.extend(((31, 12, 3), (38, 37, 37)))
+             for q in range(1, 11) for d in range(1, 11)]
+    cases.extend(((31, 12, 3), (38, 37, 48)))
     for m, q, d in cases:
         check_attainment(m, q, d)
         check_coefficients(m, q, d, Fraction(1, 7), Fraction(11, 3), Fraction(3, 5))
