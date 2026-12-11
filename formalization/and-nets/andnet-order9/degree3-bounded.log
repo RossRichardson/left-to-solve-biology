@@ -1,0 +1,108 @@
+starting case 25 degree 3, representative 4, p=0, q=494
+completed case 25 degree 3, group representative 4, p=0, q=494, cumulative nodes 0, tails 0
+order 9, root degree 3: 0 internal nodes, 0 tail tests, 0.0613572s, root cases 1/46
+case 25 covered; elapsed=0.09s
+starting case 40 degree 3, representative 4, p=1, q=486
+completed case 40 degree 3, group representative 4, p=1, q=486, cumulative nodes 0, tails 0
+order 9, root degree 3: 0 internal nodes, 0 tail tests, 0.0664579s, root cases 1/46
+case 40 covered; elapsed=0.10s
+starting case 44 degree 3, representative 4, p=1, q=238
+completed case 44 degree 3, group representative 4, p=1, q=238, cumulative nodes 0, tails 0
+order 9, root degree 3: 0 internal nodes, 0 tail tests, 0.0775326s, root cases 1/46
+case 44 covered; elapsed=0.10s
+starting case 6 degree 3, representative 1, p=0, q=500
+completed case 6 degree 3, group representative 1, p=0, q=500, cumulative nodes 0, tails 0
+order 9, root degree 3: 0 internal nodes, 0 tail tests, 0.0642355s, root cases 1/46
+case 6 covered; elapsed=0.10s
+starting case 10 degree 3, representative 1, p=0, q=252
+completed case 10 degree 3, group representative 1, p=0, q=252, cumulative nodes 0, tails 0
+order 9, root degree 3: 0 internal nodes, 0 tail tests, 0.0650254s, root cases 1/46
+case 10 covered; elapsed=0.09s
+starting case 20 degree 3, representative 4, p=0, q=486
+completed case 20 degree 3, group representative 4, p=0, q=486, cumulative nodes 0, tails 0
+order 9, root degree 3: 0 internal nodes, 0 tail tests, 0.0673138s, root cases 1/46
+case 20 covered; elapsed=0.10s
+starting case 24 degree 3, representative 4, p=0, q=238
+completed case 24 degree 3, group representative 4, p=0, q=238, cumulative nodes 0, tails 0
+order 9, root degree 3: 0 internal nodes, 0 tail tests, 0.0604515s, root cases 1/46
+case 24 covered; elapsed=0.10s
+starting case 35 degree 3, representative 4, p=1, q=482
+completed case 35 degree 3, group representative 4, p=1, q=482, cumulative nodes 0, tails 0
+order 9, root degree 3: 0 internal nodes, 0 tail tests, 0.0596824s, root cases 1/46
+case 35 covered; elapsed=0.09s
+starting case 39 degree 3, representative 4, p=1, q=230
+completed case 39 degree 3, group representative 4, p=1, q=230, cumulative nodes 0, tails 0
+order 9, root degree 3: 0 internal nodes, 0 tail tests, 0.0693844s, root cases 1/46
+case 39 covered; elapsed=0.10s
+starting case 43 degree 3, representative 4, p=1, q=110
+completed case 43 degree 3, group representative 4, p=1, q=110, cumulative nodes 829514, tails 0
+order 9, root degree 3: 829514 internal nodes, 0 tail tests, 4.75203s, root cases 1/46
+case 43 covered; elapsed=4.78s
+starting case 2 degree 3, representative 1, p=0, q=496
+case 2 incomplete at limit 5s
+starting case 5 degree 3, representative 1, p=0, q=244
+case 5 incomplete at limit 5s
+starting case 9 degree 3, representative 1, p=0, q=124
+case 9 incomplete at limit 5s
+starting case 16 degree 3, representative 4, p=0, q=482
+case 16 incomplete at limit 5s
+starting case 19 degree 3, representative 4, p=0, q=230
+case 19 incomplete at limit 5s
+starting case 23 degree 3, representative 4, p=0, q=110
+completed case 23 degree 3, group representative 4, p=0, q=110, cumulative nodes 841116, tails 0
+order 9, root degree 3: 841116 internal nodes, 0 tail tests, 4.2944s, root cases 1/46
+case 23 covered; elapsed=4.32s
+starting case 30 degree 3, representative 4, p=1, q=480
+completed case 30 degree 3, group representative 4, p=1, q=480, cumulative nodes 0, tails 0
+order 9, root degree 3: 0 internal nodes, 0 tail tests, 0.059275s, root cases 1/46
+case 30 covered; elapsed=0.09s
+starting case 38 degree 3, representative 4, p=1, q=102
+case 38 incomplete at limit 5s
+starting case 42 degree 3, representative 4, p=1, q=46
+case 42 incomplete at limit 5s
+starting case 1 degree 3, representative 1, p=0, q=240
+case 1 incomplete at limit 5s
+starting case 4 degree 3, representative 1, p=0, q=116
+case 4 incomplete at limit 5s
+starting case 8 degree 3, representative 1, p=0, q=60
+case 8 incomplete at limit 5s
+starting case 13 degree 3, representative 4, p=0, q=480
+case 13 incomplete at limit 5s
+starting case 15 degree 3, representative 4, p=0, q=226
+case 15 incomplete at limit 5s
+starting case 18 degree 3, representative 4, p=0, q=102
+case 18 incomplete at limit 5s
+starting case 29 degree 3, representative 4, p=1, q=224
+completed case 29 degree 3, group representative 4, p=1, q=224, cumulative nodes 0, tails 0
+order 9, root degree 3: 0 internal nodes, 0 tail tests, 0.078779s, root cases 1/46
+case 29 covered; elapsed=0.11s
+starting case 33 degree 3, representative 4, p=1, q=98
+case 33 incomplete at limit 5s
+starting case 37 degree 3, representative 4, p=1, q=38
+case 37 incomplete at limit 5s
+starting case 41 degree 3, representative 4, p=1, q=14
+case 41 incomplete at limit 5s
+starting case 3 degree 3, representative 1, p=0, q=52
+case 3 incomplete at limit 5s
+starting case 7 degree 3, representative 1, p=0, q=28
+case 7 incomplete at limit 5s
+starting case 12 degree 3, representative 4, p=0, q=224
+case 12 incomplete at limit 5s
+starting case 14 degree 3, representative 4, p=0, q=98
+case 14 incomplete at limit 5s
+starting case 17 degree 3, representative 4, p=0, q=38
+case 17 incomplete at limit 5s
+starting case 21 degree 3, representative 4, p=0, q=14
+case 21 incomplete at limit 5s
+starting case 28 degree 3, representative 4, p=1, q=96
+case 28 incomplete at limit 5s
+starting case 32 degree 3, representative 4, p=1, q=34
+case 32 incomplete at limit 5s
+starting case 36 degree 3, representative 4, p=1, q=6
+case 36 incomplete at limit 5s
+starting case 27 degree 3, representative 4, p=1, q=32
+case 27 incomplete at limit 5s
+starting case 31 degree 3, representative 4, p=1, q=2
+case 31 incomplete at limit 5s
+starting case 26 degree 3, representative 4, p=1, q=0
+case 26 incomplete at limit 5s

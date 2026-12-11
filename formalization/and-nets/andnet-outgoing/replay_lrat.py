@@ -53,12 +53,13 @@ def check_case(cnf_path, proof_path, archive, name, args):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("n", type=int, choices=range(3, 9))
+    parser.add_argument("n", type=int, choices=range(3, 10))
     parser.add_argument("--cake-lpr", required=True, type=Path)
     parser.add_argument("--cadical", type=Path)
     parser.add_argument("--read-proofs", type=Path)
     parser.add_argument("--save-proofs", type=Path)
     parser.add_argument("--degrees", type=int, nargs="+")
+    parser.add_argument("--disjoint-positive-descendants", action="store_true")
     args = parser.parse_args()
     if (args.read_proofs is None) == (args.cadical is None):
         parser.error("Specify one of --cadical and --read-proofs")
@@ -80,8 +81,10 @@ def main():
             for inside in (True, False):
                 if not inside and degree + 1 == args.n:
                     continue
-                cnf, literal, cases = instance(args.n, degree, inside, faces=3,
-                                               fixed_faces=2, source_escape=True)
+                cnf, literal, cases = instance(
+                    args.n, degree, inside, faces=3, fixed_faces=2, source_escape=True,
+                    disjoint_positive_descendants=args.disjoint_positive_descendants,
+                )
                 for index, case in enumerate(cases):
                     name = f"n{args.n}-{degree}-{'in' if inside else 'out'}-{index:02}"
                     cnf.to_file(cnf_path, assumptions_for(args.n, literal, case))

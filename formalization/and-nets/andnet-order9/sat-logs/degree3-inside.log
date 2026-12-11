@@ -1,0 +1,100 @@
+row case 0/12: 9 compatible face cases
+row 0 face 0 state 16: UNSAT, 14219 cumulative conflicts, 3.99s
+row 0 face 1 state 144: UNSAT, 44900 cumulative conflicts, 10.70s
+row 0 face 2 state 400: UNSAT, 56396 cumulative conflicts, 12.66s
+row 0 face 3 state 48: UNSAT, 69578 cumulative conflicts, 14.49s
+row 0 face 4 state 176: UNSAT, 84723 cumulative conflicts, 16.35s
+row 0 face 5 state 432: UNSAT, 87587 cumulative conflicts, 16.65s
+row 0 face 6 state 112: UNSAT, 97226 cumulative conflicts, 17.68s
+row 0 face 7 state 240: UNSAT, 98183 cumulative conflicts, 18.20s
+row 0 face 8 state 496: UNSAT, 98248 cumulative conflicts, 18.20s
+row case 1/12: 8 compatible face cases
+row 1 face 0 state 16: UNSAT, 100830 cumulative conflicts, 18.49s
+row 1 face 1 state 272: UNSAT, 102141 cumulative conflicts, 18.64s
+row 1 face 2 state 48: UNSAT, 104366 cumulative conflicts, 18.85s
+row 1 face 3 state 304: UNSAT, 104888 cumulative conflicts, 18.93s
+row 1 face 4 state 112: UNSAT, 106116 cumulative conflicts, 19.20s
+row 1 face 5 state 368: UNSAT, 106347 cumulative conflicts, 19.24s
+row 1 face 6 state 240: UNSAT, 106456 cumulative conflicts, 19.25s
+row 1 face 7 state 496: UNSAT, 106457 cumulative conflicts, 19.25s
+row case 2/12: 5 compatible face cases
+row 2 face 0 state 16: UNSAT, 106611 cumulative conflicts, 19.26s
+row 2 face 1 state 48: UNSAT, 106617 cumulative conflicts, 19.27s
+row 2 face 2 state 112: UNSAT, 106617 cumulative conflicts, 19.27s
+row 2 face 3 state 240: UNSAT, 106617 cumulative conflicts, 19.27s
+row 2 face 4 state 496: UNSAT, 106618 cumulative conflicts, 19.27s
+row case 3/12: 8 compatible face cases
+row 3 face 0 state 16: UNSAT, 113209 cumulative conflicts, 19.99s
+row 3 face 1 state 80: UNSAT, 127141 cumulative conflicts, 21.73s
+row 3 face 2 state 208: UNSAT, 138721 cumulative conflicts, 23.66s
+row 3 face 3 state 464: UNSAT, 141386 cumulative conflicts, 24.12s
+row 3 face 4 state 48: UNSAT, 147853 cumulative conflicts, 24.90s
+row 3 face 5 state 112: UNSAT, 157380 cumulative conflicts, 26.07s
+row 3 face 6 state 240: UNSAT, 160167 cumulative conflicts, 26.45s
+row 3 face 7 state 496: UNSAT, 160680 cumulative conflicts, 26.50s
+row case 4/12: 9 compatible face cases
+row 4 face 0 state 16: UNSAT, 162239 cumulative conflicts, 26.68s
+row 4 face 1 state 144: UNSAT, 164080 cumulative conflicts, 26.89s
+row 4 face 2 state 400: UNSAT, 164762 cumulative conflicts, 26.98s
+row 4 face 3 state 48: UNSAT, 167532 cumulative conflicts, 27.28s
+row 4 face 4 state 176: UNSAT, 168647 cumulative conflicts, 27.48s
+row 4 face 5 state 432: UNSAT, 168851 cumulative conflicts, 27.53s
+row 4 face 6 state 112: UNSAT, 170555 cumulative conflicts, 27.75s
+row 4 face 7 state 240: UNSAT, 170919 cumulative conflicts, 27.79s
+row 4 face 8 state 496: UNSAT, 170980 cumulative conflicts, 27.80s
+row case 5/12: 8 compatible face cases
+row 5 face 0 state 16: UNSAT, 171110 cumulative conflicts, 27.82s
+row 5 face 1 state 272: UNSAT, 171113 cumulative conflicts, 27.84s
+row 5 face 2 state 48: UNSAT, 171118 cumulative conflicts, 27.84s
+row 5 face 3 state 304: UNSAT, 171121 cumulative conflicts, 27.86s
+row 5 face 4 state 112: UNSAT, 171130 cumulative conflicts, 27.87s
+row 5 face 5 state 368: UNSAT, 171143 cumulative conflicts, 27.89s
+row 5 face 6 state 240: UNSAT, 171146 cumulative conflicts, 27.89s
+row 5 face 7 state 496: UNSAT, 171155 cumulative conflicts, 27.89s
+row case 6/12: 5 compatible face cases
+row 6 face 0 state 16: UNSAT, 171159 cumulative conflicts, 27.89s
+row 6 face 1 state 48: UNSAT, 171159 cumulative conflicts, 27.89s
+row 6 face 2 state 112: UNSAT, 171159 cumulative conflicts, 27.89s
+row 6 face 3 state 240: UNSAT, 171159 cumulative conflicts, 27.90s
+row 6 face 4 state 496: UNSAT, 171160 cumulative conflicts, 27.90s
+row case 7/12: 5 compatible face cases
+row 7 face 0 state 16: UNSAT, 172021 cumulative conflicts, 28.03s
+row 7 face 1 state 48: UNSAT, 179341 cumulative conflicts, 29.21s
+row 7 face 2 state 112: UNSAT, 185474 cumulative conflicts, 30.81s
+row 7 face 3 state 240: UNSAT, 187030 cumulative conflicts, 31.07s
+row 7 face 4 state 496: UNSAT, 187128 cumulative conflicts, 31.08s
+row case 8/12: 8 compatible face cases
+row 8 face 0 state 16: UNSAT, 188119 cumulative conflicts, 31.22s
+row 8 face 1 state 80: UNSAT, 189795 cumulative conflicts, 31.43s
+row 8 face 2 state 208: UNSAT, 191097 cumulative conflicts, 31.62s
+row 8 face 3 state 464: UNSAT, 191280 cumulative conflicts, 31.67s
+row 8 face 4 state 48: UNSAT, 193657 cumulative conflicts, 31.99s
+row 8 face 5 state 112: UNSAT, 194868 cumulative conflicts, 32.20s
+row 8 face 6 state 240: UNSAT, 195192 cumulative conflicts, 32.26s
+row 8 face 7 state 496: UNSAT, 195259 cumulative conflicts, 32.26s
+row case 9/12: 9 compatible face cases
+row 9 face 0 state 16: UNSAT, 195365 cumulative conflicts, 32.28s
+row 9 face 1 state 144: UNSAT, 195539 cumulative conflicts, 32.31s
+row 9 face 2 state 400: UNSAT, 195565 cumulative conflicts, 32.34s
+row 9 face 3 state 48: UNSAT, 195906 cumulative conflicts, 32.39s
+row 9 face 4 state 176: UNSAT, 195956 cumulative conflicts, 32.41s
+row 9 face 5 state 432: UNSAT, 195967 cumulative conflicts, 32.43s
+row 9 face 6 state 112: UNSAT, 196047 cumulative conflicts, 32.45s
+row 9 face 7 state 240: UNSAT, 196101 cumulative conflicts, 32.45s
+row 9 face 8 state 496: UNSAT, 196116 cumulative conflicts, 32.45s
+row case 10/12: 8 compatible face cases
+row 10 face 0 state 16: UNSAT, 196117 cumulative conflicts, 32.45s
+row 10 face 1 state 272: UNSAT, 196117 cumulative conflicts, 32.47s
+row 10 face 2 state 48: UNSAT, 196117 cumulative conflicts, 32.47s
+row 10 face 3 state 304: UNSAT, 196118 cumulative conflicts, 32.49s
+row 10 face 4 state 112: UNSAT, 196118 cumulative conflicts, 32.49s
+row 10 face 5 state 368: UNSAT, 196120 cumulative conflicts, 32.51s
+row 10 face 6 state 240: UNSAT, 196120 cumulative conflicts, 32.51s
+row 10 face 7 state 496: UNSAT, 196121 cumulative conflicts, 32.51s
+row case 11/12: 5 compatible face cases
+row 11 face 0 state 16: UNSAT, 196122 cumulative conflicts, 32.51s
+row 11 face 1 state 48: UNSAT, 196122 cumulative conflicts, 32.51s
+row 11 face 2 state 112: UNSAT, 196123 cumulative conflicts, 32.51s
+row 11 face 3 state 240: UNSAT, 196125 cumulative conflicts, 32.51s
+row 11 face 4 state 496: UNSAT, 196126 cumulative conflicts, 32.51s
+87 cases refuted, 0 unresolved, 32.51s

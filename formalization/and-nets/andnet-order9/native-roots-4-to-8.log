@@ -1,0 +1,6 @@
+order 9, root degree 4: 5281420 internal nodes, 0 tail tests, 38.9153s, root cases 40/40
+order 9, root degree 5: 5282174 internal nodes, 0 tail tests, 39.1855s, root cases 30/30
+order 9, root degree 6: 5282174 internal nodes, 0 tail tests, 39.1894s, root cases 20/20
+order 9, root degree 7: 5282174 internal nodes, 0 tail tests, 39.1899s, root cases 10/10
+order 9, root degree 8: 5282174 internal nodes, 0 tail tests, 39.1901s, root cases 0/0
+exit=0 elapsed=39.23s peak_rss_bytes=372604928

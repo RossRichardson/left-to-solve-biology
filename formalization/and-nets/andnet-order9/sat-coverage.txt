@@ -1,0 +1,4 @@
+degree 2 inside: 11/11 rows, Counter({'UNSAT': 106}) SAT verdicts, 106 face cases total
+degree 2 outside: 33/33 rows, Counter({'UNSAT': 296}) SAT verdicts, 296 face cases total
+degree 3 inside: 12/12 rows, Counter({'UNSAT': 87}) SAT verdicts, 87 face cases total
+degree 3 outside: 34/34 rows, Counter({'UNSAT': 220}) SAT verdicts, 220 face cases total

@@ -1,0 +1,27 @@
+order 9, root degree 8: 0 internal nodes, 0 tail tests, 4.31s
+order 9, root degree 7: 0 internal nodes, 0 tail tests, 4.31s
+order 9, root degree 6: 0 internal nodes, 0 tail tests, 4.35s
+order 9, root degree 5: 754 internal nodes, 0 tail tests, 6.17s
+progress n=9: 250000 nodes, 0 tails, 13.92s
+progress n=9: 500000 nodes, 0 tails, 21.91s
+progress n=9: 750000 nodes, 0 tails, 30.27s
+progress n=9: 1000000 nodes, 0 tails, 39.05s
+progress n=9: 1250000 nodes, 0 tails, 47.05s
+progress n=9: 1500000 nodes, 0 tails, 55.11s
+progress n=9: 1750000 nodes, 0 tails, 64.13s
+progress n=9: 2000000 nodes, 0 tails, 74.08s
+progress n=9: 2250000 nodes, 0 tails, 79.90s
+progress n=9: 2500000 nodes, 0 tails, 88.38s
+progress n=9: 2750000 nodes, 0 tails, 98.10s
+progress n=9: 3000000 nodes, 0 tails, 107.59s
+progress n=9: 3250000 nodes, 0 tails, 117.25s
+progress n=9: 3500000 nodes, 0 tails, 125.07s
+progress n=9: 3750000 nodes, 0 tails, 137.83s
+progress n=9: 4000000 nodes, 0 tails, 149.90s
+progress n=9: 4250000 nodes, 0 tails, 161.68s
+progress n=9: 4500000 nodes, 0 tails, 174.30s
+progress n=9: 4750000 nodes, 0 tails, 184.23s
+progress n=9: 5000000 nodes, 0 tails, 194.66s
+progress n=9: 5250000 nodes, 0 tails, 204.66s
+order 9, root degree 4: 5282174 internal nodes, 0 tail tests, 206.11s
+exit=0 elapsed=206.29s peak_rss_bytes=328925184

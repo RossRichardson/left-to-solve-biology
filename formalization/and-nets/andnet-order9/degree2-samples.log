@@ -1,0 +1,8 @@
+starting case 0 degree 2, representative 1, p=0, q=24
+case 0 incomplete at limit 15s
+starting case 21 degree 2, representative 3, p=0, q=22
+case 21 incomplete at limit 15s
+starting case 43 degree 2, representative 3, p=1, q=502
+completed case 43 degree 2, group representative 3, p=1, q=502, cumulative nodes 0, tails 0
+order 9, root degree 2: 0 internal nodes, 0 tail tests, 0.104613s, root cases 1/44
+case 43 covered; elapsed=0.14s
