@@ -142,9 +142,30 @@ def canonical_cubes(n, degree, cases, indices, literal, variables,
             yield index, face_index, state, assumptions
 
 
+def add_anchor_order(cnf, variables, literal, n, cubes):
+    """A nonempty zero-face fixed point activates a down-set of positive arcs."""
+    sources = []
+    for i in range(n):
+        source = variables.id(("positive source", i))
+        incoming = [literal(i, j, 1) for j in range(n) if j != i]
+        cnf.append([source, *incoming])
+        cnf.extend([-source, -edge] for edge in incoming)
+        sources.append(source)
+    for state in sorted({state for _, _, state, _ in cubes if state is not None}):
+        active = [i for i in range(n) if state >> i & 1]
+        inactive = [i for i in range(n) if not state >> i & 1]
+        flag = variables.id(("face active set", state))
+        cnf.append([-flag, *(sources[i] for i in active)])
+        cnf.extend([-flag, -variables.id(("global order", a, b))]
+                   for a in inactive for b in active)
+    for _, _, state, assumptions in cubes:
+        if state is not None:
+            assumptions.append(variables.id(("face active set", state)))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("n", type=int, choices=range(4, 10))
+    parser.add_argument("n", type=int, choices=range(4, 11))
     parser.add_argument("degree", type=int)
     parser.add_argument("position", choices=("inside", "outside"))
     roots = parser.add_mutually_exclusive_group()
@@ -157,6 +178,7 @@ def main():
     parser.add_argument("--negative-closure", action="store_true")
     parser.add_argument("--short-cycles", type=int, choices=range(3, 6))
     parser.add_argument("--fixed-faces", default=2, type=int, choices=range(0, 4))
+    parser.add_argument("--anchor-order", action="store_true")
     parser.add_argument("--dimacs", type=Path)
     args = parser.parse_args()
     if args.face_case is not None and (args.root_case is None or args.baseline):
@@ -188,6 +210,8 @@ def main():
                                      args.baseline, args.face_case))
     except ValueError as error:
         parser.error(str(error))
+    if args.anchor_order:
+        add_anchor_order(cnf, variables, literal, args.n, cubes)
     if args.dimacs is not None:
         selectors = []
         for index, face_index, _state, assumptions in cubes:

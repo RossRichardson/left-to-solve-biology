@@ -1,6 +1,6 @@
 # Order-nine AND-network exclusion
 
-No order-nine AND-network survived the exhaustive search. Python and C++ independently exhausted normalized root degrees four through eight. The SAT search exhausted degrees two and three, returning UNSAT in all 709 cases with zero unresolved. Together with the exclusion through order eight and the twelve-vertex witness, the computations give a minimum dimension in **[10, 12]**. [SAT coverage and reproduction](SAT-METHOD.md)
+No order-nine AND-network survived the exhaustive search. Python and C++ independently exhausted normalized root degrees four through eight. The SAT search exhausted degrees two and three, returning UNSAT in all 709 cases with zero unresolved. The independent `cake_lpr` replay accepted refutations covering all root degrees. Together with the exclusion through order eight and the twelve-vertex witness, these computations give a minimum dimension in **[10, 12]**. [SAT coverage and reproduction](SAT-METHOD.md) · [Checked certificates](CERTIFICATES.md)
 
 The table gives the native and Python counts for each high root degree separately.
 
