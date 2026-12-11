@@ -1,0 +1,2 @@
+{"setup": 0.383, "anchor": 8, "vars": 70137, "clauses": 477155}
+{"verdict": "UNSAT", "seconds": 15.033, "models": 0, "states": 1, "cycle_cuts": 0, "restarts": 3360, "conflicts": 72283, "decisions": 145243, "propagations": 164036634}

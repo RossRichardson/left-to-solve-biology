@@ -1,4 +1,7 @@
 """Propagate the expanded purely-negative equations at each clamped-zero witness."""
+from itertools import permutations
+
+
 def add_expanded_zero(cnf, variables, n):
     for root in range(n):
         bit={j:variables.id(("symbolic bit",((root,),(0,)),j)) for j in range(n) if j!=root}
@@ -52,3 +55,22 @@ def add_expanded_one(cnf, variables, n):
             # zero; no such parent can be the root, which has clamped bit one.
             gated=[] if target==root else [bit[target]]
             cnf.append([*gated,*inhibitors])
+
+
+def add_expanded_one_guards(cnf, variables, literal, n):
+    """An active inhibitor of a true row must be able to reach the clamp."""
+    for root in range(n):
+        bit = {i: variables.id(("symbolic bit", ((root,), (1,)), i))
+               for i in range(n) if i != root}
+        for head, target in permutations(bit, 2):
+            to_target = variables.id(("global order", head, target))
+            to_root = variables.id(("global order", head, root))
+            for source in range(n):
+                if source == head:
+                    continue
+                # A positive path from head to target that avoids the clamp
+                # forces head true. Its negative input cannot then be true.
+                clause = [-bit[target], -literal(head, source, 0), -to_target, to_root]
+                if source != root and source != target:
+                    clause.append(-bit[source])
+                cnf.append(clause)

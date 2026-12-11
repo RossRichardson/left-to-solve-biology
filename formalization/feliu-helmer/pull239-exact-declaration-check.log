@@ -1,0 +1,3 @@
+'Bio.feliu_helmer_one_reversible_reaction_three_steady_states.statement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

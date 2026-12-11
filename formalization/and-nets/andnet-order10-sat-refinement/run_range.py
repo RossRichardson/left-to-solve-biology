@@ -16,6 +16,7 @@ from bench import (Cuts, Solver, add_anchor_order, add_height_order, add_negativ
                    add_short_cycles, build, canonical_cubes, check_witness, model_rows,
                    preorder_state, root_constraints, second_row_cases, signed_cycles,
                    symbolic_faces)
+from expanded_zero import add_expanded_one, add_expanded_one_guards, add_expanded_zero
 from sat_face_cases import add_negative_guards
 
 
@@ -58,6 +59,9 @@ def main():
     p.add_argument("--incremental", action="store_true")
     p.add_argument("--negative-guards", action="store_true")
     p.add_argument("--closure-only", action="store_true")
+    p.add_argument("--expanded-zero", action="store_true")
+    p.add_argument("--expanded-one", action="store_true")
+    p.add_argument("--expanded-one-guards", action="store_true")
     output = p.add_mutually_exclusive_group()
     output.add_argument("--dimacs-on-success", type=Path)
     output.add_argument("--dimacs-only", type=Path)
@@ -80,6 +84,12 @@ def main():
     symbolic_faces(cnf, variables, L, n, args.fixed_faces, singleton_reach=True)
     root_constraints(cnf, L, n, args.degree, inside)
     add_negative_closure(cnf, variables, L, n)
+    if args.expanded_zero:
+        add_expanded_zero(cnf, variables, n)
+    if args.expanded_one:
+        add_expanded_one(cnf, variables, n)
+    if args.expanded_one_guards:
+        add_expanded_one_guards(cnf, variables, L, n)
     if args.negative_guards:
         add_negative_guards(cnf, variables, L, n)
     add_short_cycles(cnf, variables, L, n, 4)
