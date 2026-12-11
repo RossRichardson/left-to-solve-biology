@@ -77,7 +77,7 @@ jobs:
             N=$(python3 -I -c 'import json,sys; p=json.load(open(sys.argv[1])); print(len(p) if isinstance(p, list) else 0)' page.json) || N=0
             if [ "$N" -lt 100 ]; then TRUNC=; break; fi
           done
-          python3 -I cap.py --author "$AUTHOR" --pr "$PR" $TRUNC < open.json > cap.txt; RC=$?
+          RC=0; python3 -I cap.py --author "$AUTHOR" --pr "$PR" $TRUNC < open.json > cap.txt || RC=$?
           T=$(openssl rand -hex 16); echo "::stop-commands::$T"; cat cap.txt; echo "::$T::"
           if [ $RC -eq 1 ]; then echo "::error::over the per-author cap of open pull requests (see the log)"; exit 1; fi
           exit 0
@@ -248,7 +248,7 @@ jobs:
             if [ -f "Statements/$ID.lean" ]; then
               timeout 900 lake build "Statements.«$ID»" || { echo "::error::Statements/$ID.lean does not build"; FAIL=1; echo "::endgroup::"; continue; }
             fi
-            python3 -I tools/guard.py --timeout 1200 "$F" > verdict.json; RC=$?
+            RC=0; python3 -I tools/guard.py --timeout 1200 "$F" > verdict.json || RC=$?
             T=$(openssl rand -hex 16); echo "::stop-commands::$T"
             python3 -I -c 'import json;d=json.load(open("verdict.json"));print(d["log"]);print();print(d["verdict"].upper(), "-", d["reason"])'
             echo "::$T::"
@@ -328,7 +328,7 @@ jobs:
           RC=0
           if [ -n "$D" ] && { [ "$V" = certified ] || [ "$V" = reproducible ]; }; then
             T=$(openssl rand -hex 16); echo "::stop-commands::$T"
-            BIOLOGY_SANDBOX=docker bash base/tools/biology_run.sh "pr/$D" "base/problems/$ID.json" > run.txt 2>&1; RC=$?
+            RC=0; BIOLOGY_SANDBOX=docker bash base/tools/biology_run.sh "pr/$D" "base/problems/$ID.json" > run.txt 2>&1 || RC=$?
             cat run.txt; echo "::$T::"
             # 3: the run agrees with the claim but the problem has no machine-readable target (needs_review: never merged here)
             case $RC in 0) VERDICT=reproducible;; 1) VERDICT=not_reproduced;; 3) VERDICT=needs_review;; *) VERDICT=error;; esac
