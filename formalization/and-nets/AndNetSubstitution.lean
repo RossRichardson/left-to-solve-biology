@@ -187,5 +187,104 @@ theorem noLocalNegativeWalk_substituted
   intro x i w
   exact H (extend x neutral) (some i) (walk_lifts h uses neutral r x w)
 
+/-- An optional literal is trivial when it is absent. -/
+def satisfies (requirement : Option Bool) (value : Bool) : Bool :=
+  requirement.elim true (fun bit => value == bit)
+
+def unaryValue (sign input : Bool) : Bool := input == sign
+
+def mixedGate (use parent : Option Bool) (residual input regulator : Bool) : Bool :=
+  residual && satisfies parent input && satisfies use regulator
+
+/-- An aligned duplicate requests the same parent literal before and after
+substitution, which can prevent the direct and indirect edges lifting together. -/
+def aligned (use parent : Option Bool) (sign : Bool) : Prop :=
+  ∃ bit, use = some bit ∧ parent = some (if bit then sign else !sign)
+
+theorem mixedGate_change_lifts :
+    ∀ (use parent : Option Bool) (sign src residual p : Bool),
+      ¬ aligned use parent sign →
+      SignedChange src
+        (mixedGate use parent residual src (unaryValue sign src))
+        (mixedGate use parent residual (!src) (unaryValue sign (!src))) p →
+      SignedChange src
+        (mixedGate use parent residual src (unaryValue sign src))
+        (mixedGate use parent residual (!src) (unaryValue sign src)) p ∨
+      ∃ s t : Bool, SignedChange src (unaryValue sign src) (unaryValue sign (!src)) s ∧
+        SignedChange (unaryValue sign src)
+          (mixedGate use parent residual src (unaryValue sign src))
+          (mixedGate use parent residual src (!unaryValue sign src)) t ∧
+        (s ^^ t) = p := by
+  unfold aligned mixedGate satisfies unaryValue SignedChange
+  decide
+
+omit [DecidableEq ι] in
+theorem mixed_row (use parent : Option Bool) (r : List (ι × Bool)) (x : ι → Bool)
+    (j : ι) (s : Bool) :
+    mixedGate use parent (evalRow r x) (x j) (unaryValue s (x j)) =
+      evalRow (r ++ (parent.map (j, ·)).toList ++
+        (use.map (fun bit => (j, if bit then s else !s))).toList) x := by
+  cases use <;> cases parent <;> cases s <;> cases hx : x j <;>
+    simp [mixedGate, satisfies, evalRow, unaryValue, hx, Bool.and_assoc]
+
+def mixedCaller (use parent : ι → Option Bool) (r : (ι → Bool) → ι → Bool)
+    (j : ι) (x : ι → Bool) (b : Bool) (i : ι) :=
+  mixedGate (use i) (parent i) (r x i) (x j) b
+
+def mixedFull (use parent : ι → Option Bool) (r : (ι → Bool) → ι → Bool)
+    (j : ι) (s : Bool) (z : Option ι → Bool) :=
+  extend (mixedCaller use parent r j (retain z) (z none))
+    (unaryValue s (retain z j))
+
+theorem mixed_arc_lifts (use parent : ι → Option Bool) (r : (ι → Bool) → ι → Bool)
+    (j : ι) (s : Bool) (x : ι → Bool) (k i : ι) (p : Bool)
+    (stable : r (flip x j) i = r x i) (noAlign : ¬ aligned (use i) (parent i) s)
+    (H : Arc (substituted (fun y => unaryValue s (y j)) (mixedCaller use parent r j))
+      x k i p) :
+    let E := Arc (mixedFull use parent r j s) (extend x (unaryValue s (x j)))
+    E (some k) (some i) p ∨
+      ∃ a b : Bool, E (some k) none a ∧ E none (some i) b ∧ (a ^^ b) = p := by
+  dsimp only
+  by_cases eq : k = j
+  · subst k
+    have hj : flip x j j = !(x j) := by simp [flip]
+    simp only [Arc, substituted, mixedCaller, stable, hj] at H
+    simp only [Arc, flip_extend_some, flip_extend_none, mixedFull, retain_extend,
+      extend, mixedCaller, stable, hj]
+    exact mixedGate_change_lifts (use i) (parent i) s (x j) (r x i) p noAlign H
+  · have hj : flip x k j = x j := by simp [flip, Function.update_of_ne (Ne.symm eq)]
+    left
+    simpa only [Arc, substituted, mixedCaller, flip_extend_some, mixedFull,
+      retain_extend, extend, hj] using H
+
+theorem mixed_walk_lifts (use parent : ι → Option Bool) (r : (ι → Bool) → ι → Bool)
+    (j : ι) (s : Bool) (x : ι → Bool)
+    (stable : ∀ i, r (flip x j) i = r x i)
+    (noAlign : ∀ i, ¬ aligned (use i) (parent i) s)
+    {k i : ι} {p : Bool}
+    (w : SignedWalk (Arc (substituted (fun y => unaryValue s (y j))
+      (mixedCaller use parent r j)) x) k i p) :
+    SignedWalk (Arc (mixedFull use parent r j s) (extend x (unaryValue s (x j))))
+      (some k) (some i) p := by
+  induction w with
+  | nil k => exact .nil _
+  | @cons k d i a b e _ ih =>
+    rcases mixed_arc_lifts use parent r j s x k d a (stable d) (noAlign d) e with
+      h | ⟨q,t,h₁,h₂,rfl⟩
+    · exact .cons h ih
+    · rw [Bool.xor_assoc]
+      exact .cons h₁ (.cons h₂ ih)
+
+/-- When a unary coordinate has no aligned duplicate, projection preserves
+the absence of negative local walks even if the coordinate has both use signs. -/
+theorem noLocalNegativeWalk_mixed (use parent : ι → Option Bool)
+    (r : (ι → Bool) → ι → Bool) (j : ι) (s : Bool)
+    (stable : ∀ x i, r (flip x j) i = r x i)
+    (noAlign : ∀ i, ¬ aligned (use i) (parent i) s)
+    (H : NoLocalNegativeWalk (mixedFull use parent r j s)) :
+    NoLocalNegativeWalk (substituted (fun y => unaryValue s (y j)) (mixedCaller use parent r j)) := by
+  intro x i w
+  exact H _ _ (mixed_walk_lifts use parent r j s x (stable x) noAlign w)
+
 end LocalGraphs
 end AndNetSubstitution
