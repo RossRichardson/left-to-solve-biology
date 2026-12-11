@@ -1,0 +1,47 @@
+{
+  "n": 10,
+  "degree": 3,
+  "position": "outside",
+  "first": 11,
+  "last": 11,
+  "status": "VERIFIED UNSAT",
+  "seconds_limit": 600,
+  "generator_args": [
+    "10",
+    "3",
+    "outside",
+    "--row-start",
+    "11",
+    "--row-end",
+    "11",
+    "--dimacs-only",
+    "FORMULA.cnf"
+  ],
+  "cadical_sha256": "3ad7b97a2fb92d97554fb8c6de1fee36217de80952568eef4067634664d6661e",
+  "cake_lpr_sha256": "d6d1030ba0a747ce06390d1170b514515a88bc1fabef9c9d44171e7a40a794ed",
+  "sources": {
+    "source/andnet-order10-sat-refinement/bench.py": "3806aa604b4918937beebced0d6ec9148e991facd5dac9a846c8bc79b50035f3",
+    "source/andnet-order10-sat-refinement/run_range.py": "8236aa4fb8b862b7e695f9dc70594cd82344cbb3eca8f3c875fc2a8868ae0cf6",
+    "source/andnet-outgoing/dimacs.py": "cf8329d48945e220feaf1b3743dbe04a2d54a7d70e4765cb8dc4c83c16f51b5e",
+    "source/andnet-outgoing/sat_check.py": "690728b42eda2b93888868560361140317d8cc0b9f56fda681edfc6b65ee1db6",
+    "source/andnet-outgoing/sat_cycles.py": "e901e906cfe676f22655c073bfc1e5b675c5af9f32ea0946935471173f9402f1",
+    "source/andnet-outgoing/sat_face_cases.py": "97fb97dec321daffc97cb3206a262f72e3aef46329b93951f552964558f57a4d",
+    "source/andnet-outgoing/sat_root_cases.py": "cc4bae669a3ef579d0ee586bce707813b0f1e9d07b5368c1ddb76351ebc0bf22"
+  },
+  "stream_sha256": "702012971b35343ea2204fa00ef81ca5fd3192ed1717f5acb097cfdd8ac34bfb",
+  "proxy_sha256": "c557621442131406eb7786f541e2c0d3569781162c58025dbfebcb025e4f0b9c",
+  "cases": 12,
+  "cnf_sha256": "b15dd684844fa707e01b76f75000f4471b9220df632604870b83d98c38b692d4",
+  "cnf_bytes": 7528498,
+  "clauses": 257999,
+  "variables": 41729,
+  "generate_s": 0.63,
+  "check_exit": 0,
+  "verifier_sha256": "64f3f3ca6fc530e663d56fc01ce390fab9e3edbd958c5cd0fe2e5cee9cd927ef",
+  "lrat": {
+    "bytes": 295238830,
+    "sha256": "d35ecf64922e9ebe34b5e8e12c095edbf01116b1db25fc72116bf546ee410d5b",
+    "solver_exit": 20
+  },
+  "total_s": 194.8
+}

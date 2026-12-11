@@ -1,0 +1,29 @@
+{
+  "counts": {
+    "sharingAssignments": 7776,
+    "contradictory": 192,
+    "duplicates": 6800,
+    "distinct": 784,
+    "existingNegative": 472,
+    "survivors": 312
+  },
+  "baseline": {
+    "architectures": 312,
+    "fixedPointImpossible": 24,
+    "localImpossible": 288,
+    "conjunctionPossible": 0,
+    "arbitraryBooleanPossible": 12
+  },
+  "additional": {
+    "architectures": 1396,
+    "fixedPointImpossible": 66,
+    "localImpossible": 1330,
+    "conjunctionPossible": 0,
+    "arbitraryBooleanPossible": 0
+  },
+  "relaxed": {
+    "states": 2048,
+    "fixedPoints": 0,
+    "negativeCycleStates": 0
+  }
+}

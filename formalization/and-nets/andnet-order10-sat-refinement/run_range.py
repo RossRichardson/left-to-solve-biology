@@ -105,6 +105,7 @@ def main():
     cuts = Cuts(persist,variables,L,n)
     states = set()
     defined_outputs = set()
+    refinements = [] if args.dimacs_on_success is not None else None
 
     def add_state(state):
         if args.closure_only:
@@ -188,11 +189,15 @@ def main():
                     break
                 for cycle in found:
                     cuts.add(cycle)
+                    if refinements is not None:
+                        refinements.append({"cycle": cycle})
                 hits = violating_states(low,high,found)
                 if any(state in states for state in hits):
                     raise RuntimeError("candidate violates an enforced state")
                 for state,_ in hits.most_common(4):
                     add_state(state)
+                    if refinements is not None:
+                        refinements.append({"state": state})
             totals[verdict] += 1
             emit(event="case",n=n,degree=args.degree,position=args.position,row=row,face=face,state=anchor,
                  result=verdict,seconds=round(time.monotonic()-t0,3),models=models,
@@ -207,6 +212,7 @@ def main():
         if solver is not None:
             solver.delete()
     if args.dimacs_on_success is not None and totals["UNSAT"] == len(cubes):
+        emit(event="refinements", operations=refinements)
         write_cubes(args.dimacs_on_success)
     emit(event="end",results=dict(totals),expected=len(cubes),seconds=round(time.monotonic()-start,3))
     return 2 if totals["UNKNOWN"] else 0

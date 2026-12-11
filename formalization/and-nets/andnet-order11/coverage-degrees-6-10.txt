@@ -1,0 +1,10 @@
+degree 6 inside: 50/50 refuted, 0 unknown, 0 unseen
+degree 6 outside: 162/162 refuted, 0 unknown, 0 unseen
+degree 7 inside: 20/20 refuted, 0 unknown, 0 unseen
+degree 7 outside: 76/76 refuted, 0 unknown, 0 unseen
+degree 8 inside: 6/6 refuted, 0 unknown, 0 unseen
+degree 8 outside: 24/24 refuted, 0 unknown, 0 unseen
+degree 9 inside: 1/1 refuted, 0 unknown, 0 unseen
+degree 9 outside: 1/1 refuted, 0 unknown, 0 unseen
+degree 10 inside: 0/0 refuted, 0 unknown, 0 unseen
+degree 10 outside: 0/0 refuted, 0 unknown, 0 unseen

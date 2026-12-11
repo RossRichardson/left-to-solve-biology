@@ -1,0 +1,13 @@
+{
+  "reducedFixedPoints": 0,
+  "architectures": 151263,
+  "negativeCyclesReplayed": 151263,
+  "firstCycleLengths": {
+    "3": 32928,
+    "4": 62328,
+    "5": 42876,
+    "6": 12153,
+    "7": 978
+  },
+  "verifiedWitnesses": []
+}
