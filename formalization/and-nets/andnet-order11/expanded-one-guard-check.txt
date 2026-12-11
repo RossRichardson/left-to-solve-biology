@@ -1,1 +1,2 @@
-All 72 emitted guard clauses passed on 110592 one-clamped singleton witnesses in four-vertex networks.
+46656 networks, 76032 zero-root and 110592 one-root singleton witnesses agree with the exact expansion.
+All 72 emitted guard clauses hold for the one-clamped witnesses.

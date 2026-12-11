@@ -1,0 +1,3 @@
+{"rules": [{"2": 0, "9": 0, "10": 0}, {"3": 0, "4": 0, "11": 0}, {"0": 0, "5": 0, "6": 0}, {"1": 0, "7": 0, "8": 0}, {"0": 1, "5": 1}, {"0": 1}, {"1": 1, "7": 1}, {"1": 1}, {"2": 1, "9": 1}, {"2": 1}, {"3": 1, "11": 1}, {"3": 1}]}
+Ruet's 12-vertex network satisfies the expanded 408800-clause relaxation.
+Direct checks over all 4096 states found no fixed point and no local negative cycle.
