@@ -1,0 +1,8 @@
+{"event": "start", "args": {"n": 11, "degree": 8, "position": "inside", "row_start": 0, "row_end": null, "face_start": 0, "face_end": null, "fixed_faces": 2, "seconds": 70.0, "budget": 350000, "incremental": false, "negative_guards": false, "closure_only": false, "dimacs_on_success": null, "dimacs_only": null, "solver": "cadical195"}, "rows_total": 3, "selected": 6, "clauses": 476673}
+{"event": "case", "n": 11, "degree": 8, "position": "inside", "row": 0, "face": 0, "state": 512, "result": "UNSAT", "seconds": 0.211, "models": 0, "conflicts": 46, "new_cuts": 0, "all_cuts": 0, "states": 1}
+{"event": "case", "n": 11, "degree": 8, "position": "inside", "row": 0, "face": 1, "state": 1536, "result": "UNSAT", "seconds": 0.21, "models": 0, "conflicts": 5, "new_cuts": 0, "all_cuts": 0, "states": 2}
+{"event": "case", "n": 11, "degree": 8, "position": "inside", "row": 1, "face": 0, "state": 512, "result": "UNSAT", "seconds": 0.198, "models": 0, "conflicts": 13, "new_cuts": 0, "all_cuts": 0, "states": 2}
+{"event": "case", "n": 11, "degree": 8, "position": "inside", "row": 1, "face": 1, "state": 1536, "result": "UNSAT", "seconds": 0.174, "models": 0, "conflicts": 4, "new_cuts": 0, "all_cuts": 0, "states": 2}
+{"event": "case", "n": 11, "degree": 8, "position": "inside", "row": 2, "face": 0, "state": 512, "result": "UNSAT", "seconds": 0.201, "models": 0, "conflicts": 11, "new_cuts": 0, "all_cuts": 0, "states": 2}
+{"event": "case", "n": 11, "degree": 8, "position": "inside", "row": 2, "face": 1, "state": 1536, "result": "UNSAT", "seconds": 0.191, "models": 0, "conflicts": 0, "new_cuts": 0, "all_cuts": 0, "states": 2}
+{"event": "end", "results": {"UNSAT": 6}, "expected": 6, "seconds": 1.747}

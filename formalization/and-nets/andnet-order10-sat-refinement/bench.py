@@ -6,6 +6,7 @@ the original local graphs independently.
 """
 import argparse
 from collections import Counter
+import hashlib
 from itertools import combinations, permutations, product
 import json
 from pathlib import Path
@@ -178,7 +179,10 @@ def main():
     parser.add_argument("--symbolic-singleton-reach",action="store_true")
     parser.add_argument("--tie-anchor",action="store_true")
     parser.add_argument("--seed-weight",type=int,default=-1)
+    parser.add_argument("--dimacs-on-unsat", type=Path)
     args=parser.parse_args()
+    if args.dimacs_on_unsat is not None and not args.units:
+        parser.error("--dimacs-on-unsat requires --units")
     start=time.monotonic()
     n=args.n
     cnf,L,variables=build(n, True, 3, unary_duplicates=True, local=args.mode=="baseline",
@@ -247,11 +251,18 @@ def main():
         assumptions=[]
     print(json.dumps({"setup":round(time.monotonic()-start,3),"anchor":anchor,"vars":cnf.nv,"clauses":len(cnf.clauses)}),flush=True)
     verdict="UNKNOWN"
+    refinements = []
     with Solver(name=args.solver,bootstrap_with=cnf.clauses) as solver:
-        del cnf
+        if args.dimacs_on_unsat is None:
+            del cnf
+            add_clause = solver.add_clause
+        else:
+            def add_clause(clause):
+                cnf.append(clause)
+                solver.add_clause(clause)
         models=0
         seen_states=set(initial)
-        cuts=Cuts(solver.add_clause,variables,L,n)
+        cuts=Cuts(add_clause,variables,L,n)
         while time.monotonic()-start<args.seconds:
             remaining=args.budget-solver.accum_stats()["conflicts"]
             if remaining<=0:
@@ -276,7 +287,10 @@ def main():
                 break
             if args.mode=="baseline": raise RuntimeError("invalid baseline SAT model")
             if args.mode in {"cycles","hybrid"}:
-                for cycle in found: cuts.add(cycle)
+                for cycle in found:
+                    cuts.add(cycle)
+                    if args.dimacs_on_unsat is not None:
+                        refinements.append({"cycle": cycle})
             if args.mode in {"states","hybrid"}:
                 counts=Counter()
                 for cycle in found:
@@ -295,10 +309,18 @@ def main():
                         sub=(sub-1)&free
                 if any(x in seen_states for x in counts): raise RuntimeError("model violates enforced state")
                 for x,_ in counts.most_common(args.state_batch):
-                    preorder_state(solver.add_clause,variables,L,n,x,args.singleton and not args.symbolic)
+                    preorder_state(add_clause,variables,L,n,x,args.singleton and not args.symbolic)
                     seen_states.add(x)
+                    if args.dimacs_on_unsat is not None:
+                        refinements.append({"state": x})
         print(json.dumps({"verdict":verdict,"seconds":round(time.monotonic()-start,3),"models":models,
                           "states":len(seen_states),"cycle_cuts":len(cuts.used),**solver.accum_stats()}),flush=True)
+    if verdict == "UNSAT" and args.dimacs_on_unsat is not None:
+        cnf.to_file(args.dimacs_on_unsat)
+        with args.dimacs_on_unsat.open("rb") as formula:
+            sha256 = hashlib.file_digest(formula, "sha256").hexdigest()
+        print(json.dumps({"dimacs": str(args.dimacs_on_unsat), "sha256": sha256,
+                          "initial_states": sorted(initial), "refinements": refinements}), flush=True)
     return 0 if verdict in ("UNSAT","SAT") else 2
 
 

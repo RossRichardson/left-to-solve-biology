@@ -1,0 +1,3 @@
+{"setup": 0.292, "anchor": 232, "vars": 45459, "clauses": 254052}
+{"verdict": "UNSAT", "seconds": 38.748, "models": 0, "states": 1, "cycle_cuts": 0, "restarts": 7850, "conflicts": 235004, "decisions": 370436, "propagations": 321422274}
+{"dimacs": "/private/tmp/lts-andnet-order10/degree2-inside-r0-f3-eager5.cnf", "sha256": "8e20c8c4a4a4da8bddd0fcf445968430ad02ff8c2f7560a3efa1fff262262f83", "refined_cycles": [], "local_states": [232]}

@@ -28,3 +28,9 @@ If the relaxation admits a candidate, the driver enumerates compatible simple ne
 The exhaustive `check_symbolic.py` checks each singleton/pair witness relation on all 729 self-free three-vertex AND networks, including empty rows. Its 26,244 comparisons include both plain witnesses and conditional cycle restrictions. The default range driver uses only the singleton cycle restriction. The optional `bench.py --pair-reach` experiment also excludes cycles through one disagreement with the other deleted when both clamped vertices disagree.
 
 The separate `check_cuts.py` exhaustively verifies the structural cycle blocker on all 7,371 side-input contexts for a four-vertex representative cycle of each length 2, 3 and 4. It compares against direct four-bit evaluation, then removes each selected cycle edge in turn and checks that the absent edge disables the cut.
+
+## Length-five cycle clauses
+
+`eager_case.py 10 2 inside 0 2` uses the same face witnesses and adds signed cycle clauses through length five before the first solve. It records the command and the complete canonical cube identifier in JSONL. For each geometric cycle, one auxiliary literal may assert a conflict between the other input requirements of two cycle rows. Every selected odd signing with at least three negative arcs must imply that conflict. The implications defining each pair blocker match the dynamically discovered cuts. Signs impossible in the fixed rows or at a row known true at the anchor can be skipped. Omitting clauses weakens the relaxation and preserves an UNSAT implication. The single-negative case is already covered by the disjoint-positive-descendants condition.
+
+`audit_log.py N DEGREE inside|outside LOG...` rebuilds the canonical tuple set and merges the supplied JSONL files. It rejects contradictory statuses and unexpected tuples. A replay of an unresolved cube can replace its earlier UNKNOWN. The command succeeds only when each expected tuple has an UNSAT verdict.
