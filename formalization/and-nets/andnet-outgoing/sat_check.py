@@ -13,11 +13,12 @@ import json
 import time
 from itertools import combinations, permutations, product
 
-from pysat.formula import CNF, IDPool
-from pysat.solvers import Solver
+from dimacs import CNF, IDPool
 
 
-def build(n, prune, max_face_size, unary_duplicates=False, local=True, normalize_unary=False):
+def build(n, prune, max_face_size, unary_duplicates=False, local=True,
+          normalize_unary=False, positive_order=True, fixed_face_size=0, source_escape=False,
+          disjoint_positive_descendants=False):
     variables = IDPool()
     cnf = CNF()
 
@@ -34,11 +35,45 @@ def build(n, prune, max_face_size, unary_duplicates=False, local=True, normalize
             if j == i:
                 cnf.append([-zero])
                 cnf.append([-one])
-            elif prune and j > i:
+            elif prune and positive_order and j > i:
                 # A minimal counterexample has no all-positive global
                 # cycle. Relabel by a topological order of positive arcs.
                 cnf.append([-one])
         cnf.append([L(i, j, s) for j in range(n) if i != j for s in (0, 1)])
+
+    if prune and (not positive_order or source_escape or disjoint_positive_descendants):
+        # An auxiliary transitive order allows a different canonical labelling
+        # while still ruling out a positive global cycle.
+        precedes = {(j, i): variables.id(("global order", j, i))
+                    for j, i in permutations(range(n), 2)}
+        for (j, i), before in precedes.items():
+            cnf.append([-L(i, j, 1), before])
+            if j < i:
+                cnf.append([-before, -precedes[i, j]])
+        for j, i, k in permutations(range(n), 3):
+            cnf.append([-precedes[j, i], -precedes[i, k], precedes[j, k]])
+        if source_escape:
+            # An all-negative row needs a negative parent outside its positive
+            # reach. An exact positive transitive closure realizes all of these
+            # incomparable pairs at once when the necessary condition holds.
+            for i in range(n):
+                parents = [j for j in range(n) if j != i]
+                escapes = []
+                for j in parents:
+                    flag = variables.id(("source escape", i, j))
+                    escapes.append(flag)
+                    cnf.append([-flag, L(i, j, 0)])
+                    cnf.append([-flag, -precedes[i, j]])
+                cnf.append([*(L(i, j, 1) for j in parents), *escapes])
+        if disjoint_positive_descendants:
+            # Include each endpoint itself among its positive descendants.
+            # A negative edge cannot join two vertices with a common
+            # descendant. See the clamped-face argument in the README.
+            for source, target in precedes:
+                for descendant in range(n):
+                    cnf.append([-L(target, source, 0), *(
+                        -precedes[i, descendant] for i in (source, target) if i != descendant
+                    )])
 
     if prune:
         for j in range(n):
@@ -109,6 +144,21 @@ def build(n, prune, max_face_size, unary_duplicates=False, local=True, normalize
                             cnf.append([witness, *conflicting])
                     cnf.append(misses_face)
 
+        # Fixing a proper face gives a smaller AND-net with no negative local
+        # cycle, so it must have a fixed point within that face.
+        for size in range(1, min(n - 1, fixed_face_size) + 1):
+            for clamped in combinations(range(n), size):
+                free = [i for i in range(n) if i not in clamped]
+                mask = sum(1 << i for i in clamped)
+                by_face = {}
+                for x in range(1 << n):
+                    witness = variables.id(("fixed face", clamped, x))
+                    by_face.setdefault(x & mask, []).append(witness)
+                    for i in free:
+                        agrees = Z(i, x) if x >> i & 1 else -Z(i, x)
+                        cnf.append([-witness, agrees])
+                cnf.extend(by_face.values())
+
     for state in range(1 << n):
         x = [(state >> i) & 1 for i in range(n)]
         outputs = [Z(i, state) for i in range(n)]
@@ -131,7 +181,7 @@ def build(n, prune, max_face_size, unary_duplicates=False, local=True, normalize
                 if j == i:
                     continue
                 for bit in (0, 1):
-                    if prune and j > i and bit == 1:
+                    if prune and positive_order and j > i and bit == 1:
                         continue
                     satisfied_state = (state & ~(1 << j)) | (bit << j)
                     conditions = [-L(i, j, bit), -Z(i, satisfied_state)]
@@ -180,6 +230,8 @@ def check_witness(model, L, n):
 
 
 def main():
+    from pysat.solvers import Solver
+
     parser = argparse.ArgumentParser()
     parser.add_argument("n", type=int, choices=range(2, 10))
     parser.add_argument("--without-pruning", action="store_true")
