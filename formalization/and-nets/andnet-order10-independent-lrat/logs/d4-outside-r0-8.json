@@ -1,0 +1,25 @@
+{
+  "degree": 4,
+  "position": "outside",
+  "root_range": [
+    0,
+    8
+  ],
+  "cases": 54,
+  "variables": 174884,
+  "clauses": 1878897,
+  "generation_s": 3.1,
+  "cnf_sha256": "806dbc044f87d8a63b627aab77c473c40407e5a8592091f3eb8f365030955753",
+  "cnf_bytes": 46801600,
+  "solver_time_limit_s": 210,
+  "check_s": 216.3,
+  "status": "unverified",
+  "check_exit": 1,
+  "stdout_sha256": "7038c14adf04a5a7fec0248155ff3f42b65e90c1525c81651c2609775a9deb06",
+  "lrat": {
+    "bytes": 142621272,
+    "sha256": "b01bc595b69ec16be32ed7bda99e4d763430de9b3c4b40e4c2a5dcc89cb70341",
+    "solver_exit": 0
+  },
+  "total_s": 219.44
+}

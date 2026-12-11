@@ -16,9 +16,17 @@ from itertools import combinations, permutations, product
 from dimacs import CNF, IDPool
 
 
+def output_literal(variables, target, state, fold_self=False):
+    if fold_self:
+        state &= ~(1 << target)
+    return variables.id(("output", target, state))
+
+
 def build(n, prune, max_face_size, unary_duplicates=False, local=True,
           normalize_unary=False, positive_order=True, fixed_face_size=0, source_escape=False,
-          disjoint_positive_descendants=False):
+          disjoint_positive_descendants=False, fold_self=False, emit_outputs=True):
+    if not emit_outputs and (local or fixed_face_size):
+        raise ValueError("state-local edges and enumerated faces require output constraints")
     variables = IDPool()
     cnf = CNF()
 
@@ -26,7 +34,7 @@ def build(n, prune, max_face_size, unary_duplicates=False, local=True,
         return variables.id(("literal", target, source, bit))
 
     def Z(target, state):
-        return variables.id(("output", target, state))
+        return output_literal(variables, target, state, fold_self)
 
     for i in range(n):
         for j in range(n):
@@ -159,6 +167,9 @@ def build(n, prune, max_face_size, unary_duplicates=False, local=True,
                         cnf.append([-witness, agrees])
                 cnf.extend(by_face.values())
 
+    if not emit_outputs:
+        return cnf, L, variables
+
     for state in range(1 << n):
         x = [(state >> i) & 1 for i in range(n)]
         outputs = [Z(i, state) for i in range(n)]
@@ -170,11 +181,12 @@ def build(n, prune, max_face_size, unary_duplicates=False, local=True,
             for j, i, k in permutations(range(n), 3):
                 cnf.append([-order[j][i], -order[i][k], order[j][k]])
         for i in range(n):
-            incompatible = [L(i, j, 1-bit) for j, bit in enumerate(x) if i != j]
-            z = outputs[i]
-            for lit in incompatible:
-                cnf.append([-z, -lit])
-            cnf.append([z, *incompatible])
+            if not fold_self or not x[i]:
+                incompatible = [L(i, j, 1-bit) for j, bit in enumerate(x) if i != j]
+                z = outputs[i]
+                for lit in incompatible:
+                    cnf.append([-z, -lit])
+                cnf.append([z, *incompatible])
             if not local:
                 continue
             for j in range(n):

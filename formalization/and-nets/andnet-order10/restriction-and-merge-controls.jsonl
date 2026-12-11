@@ -1,0 +1,3 @@
+{"control": 0, "missing_proper_faces": 0, "merges": {"negative_cycle": 91, "fixed_point": 160, "repeated": 13}}
+{"control": 1, "missing_proper_faces": 0, "merges": {"fixed_point": 172, "negative_cycle": 86, "repeated": 6}}
+{"control": 2, "missing_proper_faces": 0, "merges": {"fixed_point": 172, "negative_cycle": 90, "repeated": 2}}

@@ -1,0 +1,4 @@
+{"event": "start", "args": {"n": 10, "degree": 2, "position": "inside", "row_start": 0, "row_end": 0, "face_start": 1, "face_end": 2, "fixed_faces": 2, "seconds": 80.0, "budget": 330000, "incremental": false, "negative_guards": true, "closure_only": true, "solver": "cadical195"}, "rows_total": 13, "selected": 2, "clauses": 141480}
+{"event": "case", "n": 10, "degree": 2, "position": "inside", "row": 0, "face": 1, "state": 40, "result": "UNSAT", "seconds": 40.86, "models": 1, "conflicts": 294031, "new_cuts": 33, "all_cuts": 33, "states": 5}
+{"event": "case", "n": 10, "degree": 2, "position": "inside", "row": 0, "face": 2, "state": 104, "result": "UNKNOWN", "seconds": 41.54, "models": 0, "conflicts": 330000, "new_cuts": 0, "all_cuts": 33, "states": 6}
+{"event": "end", "results": {"UNSAT": 1, "UNKNOWN": 1}, "expected": 2, "seconds": 82.541}

@@ -1,0 +1,9 @@
+row case 0/15: 12 compatible face cases
+row 0 face 0 state 16: UNSAT, 162711 cumulative conflicts, 51.42s
+row 0 face 1 state 144: UNKNOWN, 342716 cumulative conflicts, 98.46s
+row 0 face 2 state 400: UNKNOWN, 522716 cumulative conflicts, 147.36s
+row 0 face 3 state 912: UNSAT, 679497 cumulative conflicts, 209.00s
+row 0 face 4 state 48: UNKNOWN, 859498 cumulative conflicts, 299.82s
+row 0 face 5 state 176: UNKNOWN, 1039500 cumulative conflicts, 445.59s
+row 0 face 6 state 432: UNSAT, 1116915 cumulative conflicts, 517.38s
+row 0 face 7 state 944: UNSAT, 1130178 cumulative conflicts, 530.29s

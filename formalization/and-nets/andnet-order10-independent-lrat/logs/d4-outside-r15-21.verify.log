@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/Users/ross/lefttosolve/biology-verification/andnet-order10-independent-lrat/source/check_streamed_lrat.py", line 54, in <module>
+    main()
+    ~~~~^^
+  File "/Users/ross/lefttosolve/biology-verification/andnet-order10-independent-lrat/source/check_streamed_lrat.py", line 37, in main
+    raise RuntimeError(f"CaDiCaL exited {solver.returncode}: {solver.stdout}")
+RuntimeError: CaDiCaL exited 0: c UNKNOWN
+

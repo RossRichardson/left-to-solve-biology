@@ -1,0 +1,42 @@
+row case 0/19: 1 compatible face cases
+row 0 face 0 state 512: UNSAT, 0 cumulative conflicts, 1.67s
+row case 1/19: 1 compatible face cases
+row 1 face 0 state 512: UNSAT, 6 cumulative conflicts, 1.68s
+row case 2/19: 1 compatible face cases
+row 2 face 0 state 512: UNSAT, 239 cumulative conflicts, 1.80s
+row case 3/19: 1 compatible face cases
+row 3 face 0 state 512: UNSAT, 252 cumulative conflicts, 1.81s
+row case 4/19: 1 compatible face cases
+row 4 face 0 state 512: UNSAT, 962 cumulative conflicts, 2.13s
+row case 5/19: 1 compatible face cases
+row 5 face 0 state 512: UNSAT, 1051 cumulative conflicts, 2.16s
+row case 6/19: 1 compatible face cases
+row 6 face 0 state 512: UNSAT, 1938 cumulative conflicts, 2.55s
+row case 7/19: 1 compatible face cases
+row 7 face 0 state 512: UNSAT, 1947 cumulative conflicts, 2.55s
+row case 8/19: 1 compatible face cases
+row 8 face 0 state 512: UNSAT, 3025 cumulative conflicts, 3.05s
+row case 9/19: 1 compatible face cases
+row 9 face 0 state 512: UNSAT, 3027 cumulative conflicts, 3.05s
+row case 10/19: 1 compatible face cases
+row 10 face 0 state 512: UNSAT, 3622 cumulative conflicts, 3.25s
+row case 11/19: 1 compatible face cases
+row 11 face 0 state 512: UNSAT, 3623 cumulative conflicts, 3.25s
+row case 12/19: 1 compatible face cases
+row 12 face 0 state 512: UNSAT, 3804 cumulative conflicts, 3.28s
+row case 13/19: 2 compatible face cases
+row 13 face 0 state 256: UNSAT, 5003 cumulative conflicts, 4.01s
+row 13 face 1 state 512: UNSAT, 5004 cumulative conflicts, 4.02s
+row case 14/19: 1 compatible face cases
+row 14 face 0 state 512: UNSAT, 5011 cumulative conflicts, 4.02s
+row case 15/19: 2 compatible face cases
+row 15 face 0 state 256: UNSAT, 5019 cumulative conflicts, 4.02s
+row 15 face 1 state 768: UNSAT, 5020 cumulative conflicts, 4.02s
+row case 16/19: 1 compatible face cases
+row 16 face 0 state 512: UNSAT, 5026 cumulative conflicts, 4.02s
+row case 17/19: 2 compatible face cases
+row 17 face 0 state 256: UNSAT, 5026 cumulative conflicts, 4.03s
+row 17 face 1 state 512: UNSAT, 5027 cumulative conflicts, 4.03s
+row case 18/19: 1 compatible face cases
+row 18 face 0 state 512: UNSAT, 5027 cumulative conflicts, 4.03s
+22 cases refuted, 0 unresolved, 4.04s

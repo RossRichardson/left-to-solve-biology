@@ -1,0 +1,10 @@
+row case 0/3: 2 compatible face cases
+row 0 face 0 state 256: UNSAT, 164 cumulative conflicts, 1.79s
+row 0 face 1 state 768: UNSAT, 169 cumulative conflicts, 1.79s
+row case 1/3: 2 compatible face cases
+row 1 face 0 state 256: UNSAT, 226 cumulative conflicts, 1.81s
+row 1 face 1 state 768: UNSAT, 230 cumulative conflicts, 1.82s
+row case 2/3: 2 compatible face cases
+row 2 face 0 state 256: UNSAT, 246 cumulative conflicts, 1.82s
+row 2 face 1 state 768: UNSAT, 248 cumulative conflicts, 1.83s
+6 cases refuted, 0 unresolved, 1.87s

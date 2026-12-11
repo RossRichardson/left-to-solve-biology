@@ -1,0 +1,6 @@
+degree 4: 355 cases refuted
+degree 5: 196 cases refuted
+degree 6: 89 cases refuted
+degree 7: 28 cases refuted
+degree 8: 2 cases refuted
+degree 9: 0 cases refuted
