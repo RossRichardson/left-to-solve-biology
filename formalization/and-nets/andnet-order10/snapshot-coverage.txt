@@ -1,5 +1,5 @@
 degree 2 inside: 161/161 refuted, 0 unknown, 0 unseen
-degree 2 outside: 318/457 refuted, 0 unknown, 139 unseen
+degree 2 outside: 457/457 refuted, 0 unknown, 0 unseen
 degree 3 inside: 146/146 refuted, 0 unknown, 0 unseen
 degree 3 outside: 374/374 refuted, 0 unknown, 0 unseen
 degree 4 inside: 100/100 refuted, 0 unknown, 0 unseen
